@@ -194,14 +194,16 @@ section.block{padding:68px 0;border-bottom:1px solid var(--line)}
 .work-grid{display:flex;flex-direction:column}
 .work-card{
   background:transparent;border:0;border-top:1px solid var(--line);
-  padding:26px 0;display:grid;grid-template-columns:100px 1fr;gap:24px;
-  transition:background .15s;
+  padding:26px 0;display:grid;grid-template-columns:150px 1fr;column-gap:24px;row-gap:0;
+  align-items:start;transition:background .15s;
 }
+.work-card > *{grid-column:2}
 .work-grid .work-card:first-child{border-top:1px solid var(--ink)}
 .work-card:hover{background:var(--paper-2)}
 .work-card .num{
   font-family:'IBM Plex Mono',monospace;font-size:.72rem;color:var(--signal-deep);
-  letter-spacing:.06em;padding-top:2px;
+  letter-spacing:.06em;padding-top:6px;
+  grid-column:1;grid-row:1 / span 6;
 }
 .work-card h3{font-size:1.2rem;margin:0 0 9px}
 .work-card p{color:var(--muted);font-size:.94rem;margin-bottom:15px}
@@ -303,6 +305,7 @@ footer a{color:#8a8168;text-decoration:underline}
   .stat:nth-child(odd){border-right:1px solid var(--line)}
   .about-grid,.work-grid,.writing-wrap,.contact-grid{grid-template-columns:1fr;gap:28px}
   .work-card{grid-template-columns:1fr;gap:8px}
+  .work-card > *,.work-card .num{grid-column:1;grid-row:auto}
   .navbar{position:sticky;z-index:100}
   .nav-links{
     position:absolute;top:100%;left:0;right:0;
